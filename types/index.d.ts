@@ -48,16 +48,6 @@ export interface ListOptions {
   status?: string;
 }
 
-export interface UgcGeneratePayload {
-  product_name: string;
-  ugc_style?: 'selfie_hold' | 'unboxing' | 'lifestyle_kitchen' | 'influencer_desk' | 'before_after' | 'flatlay' | string;
-  creator_persona?: 'gen_z' | 'saas_founder' | 'fitness_athlete' | 'homemaker' | 'tech_reviewer' | 'luxury_model' | string;
-  aspect_ratio?: '1:1' | '9:16' | '16:9' | '4:5' | string;
-  target_audience?: string;
-  headline?: string;
-  badge_text?: string;
-  seed?: number;
-}
 
 export interface PostPayload {
   platform: 'meta' | 'tiktok' | 'twitter' | 'linkedin' | 'snapchat' | string;
@@ -181,11 +171,6 @@ export declare class Adsbooster {
     get(id: number | string): Promise<ApiResponse>;
     create(payload: PostPayload): Promise<ApiResponse>;
     remove(id: number | string): Promise<ApiResponse>;
-  };
-
-  readonly ugc: {
-    listRecent(opts?: { limit?: number }): Promise<ApiResponse>;
-    generateImage(payload: UgcGeneratePayload): Promise<ApiResponse>;
   };
 
   readonly credits: {

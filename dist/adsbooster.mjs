@@ -129,7 +129,6 @@
     // Resource namespaces
     this.campaigns  = new CampaignsResource(this);
     this.posts      = new PostsResource(this);
-    this.ugc        = new UgcResource(this);
     this.credits    = new CreditsResource(this);
     this.directory  = new DirectoryResource(this);
     this.reviews    = new ReviewsResource(this);
@@ -302,26 +301,6 @@
   /** DELETE /posts.php?id=N — remove a scheduled post. */
   PostsResource.prototype.remove = function (id) {
     return this._c.request('DELETE', '/posts.php?id=' + encodeURIComponent(id));
-  };
-
-  /* ──────────────────────── Resource: UGC ─────────────────────── */
-
-  function UgcResource(client) { this._c = client; }
-
-  /** GET /ugc.php — recent AI creatives. opts: { limit ≤ 50 } */
-  UgcResource.prototype.listRecent = function (opts) {
-    return this._c.request('GET', '/ugc.php' + buildQuery(opts || {}));
-  };
-
-  /**
-   * POST /ugc.php — generate a photoreal UGC image (Nano Banana 2 stack).
-   * payload: { product_name, ugc_style, creator_persona, aspect_ratio, target_audience, headline, badge_text }
-   */
-  UgcResource.prototype.generateImage = function (payload) {
-    if (!payload || !payload.product_name) {
-      return Promise.reject(new AdsboosterError("ugc.generateImage() requires { product_name: '…' }."));
-    }
-    return this._c.request('POST', '/ugc.php', payload);
   };
 
   /* ────────────────────── Resource: Credits ───────────────────── */
