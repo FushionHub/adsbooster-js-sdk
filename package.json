@@ -1,6 +1,6 @@
 {
   "name": "adsbooster-js-sdk",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Official JavaScript SDK for Adsbooster.net REST API v1 - AI UGC creatives, multi-network campaigns, social publishing, server-side tracking (CAPI), credits, webhooks and optional Flutterwave / Gemini / Groq integrations.",
   "main": "dist/adsbooster.js",
   "module": "dist/adsbooster.mjs",
