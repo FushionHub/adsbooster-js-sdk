@@ -5,7 +5,7 @@
 'use strict';
 
 
-  var VERSION = '1.2.0';
+  var VERSION = '2.0.0';
   var DEFAULT_TIMEOUT = 30000;   // ms
   var DEFAULT_RETRIES = 2;       // retries on 429/5xx (initial attempt excluded)
   var AI_CREDITS_PER_USD = 100;  // documented platform rate
